@@ -82,5 +82,49 @@
 
   <dialog id="productDialog" class="product-dialog"><button class="dialog-close" aria-label="Bezárás">×</button><div id="productDetail"></div></dialog>
   <dialog id="contactDialog" class="contact-dialog"><button class="dialog-close" aria-label="Bezárás">×</button><div class="contact-head"><p class="eyebrow">ÉRDEKLŐDÉS</p><h2>Indítsuk be<br>a beszélgetést.</h2><p>Másold ki az előkészített szöveget, majd írj közvetlenül Messengeren vagy Telegramon.</p></div><div class="contact-options"><p class="eyebrow">KIVÁLASZTOTT TÉTEL</p><strong id="contactSubjectText">Általános érdeklődés</strong><pre id="contactMessage"></pre><button class="button" id="copyContactMessage">Üzenet másolása <span>→</span></button><div class="direct-contact"><a href="https://m.me/adam.kovacs.146" target="_blank" rel="noopener noreferrer"><span>Facebook Messenger</span><strong>Beszélgetés megnyitása</strong></a><a href="https://t.me/Kovadam" target="_blank" rel="noopener noreferrer"><span>Telegram</span><strong>@Kovadam</strong></a></div><p class="form-note">Az oldal nem továbbít személyes adatot és nem végez automatikus foglalást.</p></div></dialog>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+
+    function addCopyButtons() {
+      for (const card of grid.querySelectorAll('.product-card')) {
+        if (card.querySelector('.copy-product-link')) continue;
+        const details = card.querySelector('.card-bottom .details[data-id]');
+        if (!details) continue;
+        const title = card.querySelector('h3').textContent;
+        const url = new URL(location.pathname, location.origin);
+        url.hash = 'lego-' + details.dataset.id;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'details copy-product-link';
+        button.style.marginTop = '0.55rem';
+        button.style.minHeight = '36px';
+        button.setAttribute('aria-live', 'polite');
+        const label = 'Link másolása';
+        function setLabel(text) {
+          button.textContent = text;
+          button.setAttribute('aria-label', text + ': ' + title);
+        }
+        setLabel(label);
+        let reset;
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(url.href);
+            setLabel('Kimásolva ✓');
+            clearTimeout(reset);
+            reset = setTimeout(() => setLabel(label), 1800);
+          } catch {
+            window.prompt('Másold ki a készlet közvetlen linkjét:', url.href);
+          }
+        });
+        details.closest('.card-bottom').after(button);
+      }
+    }
+
+    addCopyButtons();
+    new MutationObserver(addCopyButtons).observe(grid, { childList: true });
+  });
+  </script>
 </body>
 </html>
