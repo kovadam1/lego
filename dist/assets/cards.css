@@ -317,3 +317,5 @@
     padding: 40px 24px;
   }
 }
+
+.photo-note{margin:0 0 12px;color:#1d4ed8;font-size:13px;font-weight:700}.photo-placeholder{height:100%;min-height:190px;display:grid;align-content:center;justify-items:center;gap:8px;background:#e5e7eb;color:#374151;text-align:center;padding:24px}.photo-placeholder span{font:800 40px var(--display);color:#64748b}.photo-placeholder small{font-size:13px}.card-image img.box-photo{object-fit:contain;background:#e5e7eb}
